@@ -1,7 +1,10 @@
+from datetime import date, timedelta
 from pathlib import Path
 
 import pandas as pd
 import requests
+
+from casablanca_air_mlops.validate import validate
 
 URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 RAW_PATH = Path("data/raw/air_quality.csv")
@@ -24,8 +27,10 @@ def fetch_air_quality(start_date: str, end_date: str) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    df = fetch_air_quality("2026-12-01", "2026-12-07")
+    yesterday = date.today() - timedelta(days=1)
+    df = fetch_air_quality("2024-01-01", yesterday.isoformat())
+    validate(df)
     RAW_PATH.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(RAW_PATH, index=False)
-    print(df.head())
+    print(df.tail())
     print(df.shape)
