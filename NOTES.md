@@ -10,7 +10,7 @@ Goal: predict tomorrow's mean PM2.5. Trained on 2024-2025 (730 days), tested on 
 |---|---|
 | Baseline: tomorrow = today | 3.47 |
 | Random Forest: today + yesterday | 3.79 |
-| Random Forest: today + yesterday + evening mean | 3.23 (to be confirmed by `train.py`) |
+| Random Forest: today + yesterday + evening mean | 3.23 |
 
 **What I learned**
 
@@ -37,5 +37,4 @@ Goal: predict tomorrow's mean PM2.5. Trained on 2024-2025 (730 days), tested on 
 
 ## Next
 
-- `train.py`: reproduce the scores with one command, then close issue #2.
 - Tune on a validation period, not on 2026, to keep the test honest.

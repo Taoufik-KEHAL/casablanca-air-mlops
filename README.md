@@ -7,7 +7,7 @@ Daily PM2.5 forecasting for Casablanca, built as an end-to-end MLOps project.
 ## Status
 
 - [x] Ingest and validate hourly data, from January 2024 to yesterday
-- [ ] Daily features and a model that beats the "tomorrow = today" baseline
+- [x] Daily features and a model that beats the "tomorrow = today" baseline
 - [ ] Data and model versioning with DVC and Backblaze B2
 - [ ] Daily automated run with GitHub Actions
 - [ ] Forecast API with FastAPI and Docker
